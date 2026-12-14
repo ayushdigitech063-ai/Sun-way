@@ -96,7 +96,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             <div className="max-w-3xl">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-[#D99A20]/20 text-[#F4C152] border border-[#D99A20]/30 mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#D99A20]" />
-                {service.category?.name || 'Sunway Verified Service'}
+                {(typeof service.category === 'object' && service.category?.name) || 'Sunway Verified Service'}
               </span>
 
               <h1
