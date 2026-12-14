@@ -36,9 +36,17 @@ export default function Header({ phone = '+1 (555) 234-5678' }: HeaderProps) {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
 
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [services, setServices] = useState<Service[]>([]);
-  const [loadingMenu, setLoadingMenu] = useState(true);
+  const [categories, setCategories] = useState<Category[]>([
+    { _id: 'c1', name: 'Housekeeping & Cooking', slug: 'housekeeping-cooking', isActive: true, displayOrder: 1 },
+    { _id: 'c2', name: 'Family & Medical Care', slug: 'family-medical-care', isActive: true, displayOrder: 2 },
+  ]);
+  const [services, setServices] = useState<Service[]>([
+    { _id: '1', title: 'House Maid & Housekeeping', slug: 'house-maid', category: 'c1', shortDescription: 'Daily sweeping, mopping, dusting & home upkeep.', detailedDescription: '', image: { url: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80' }, benefits: [], features: [], processSteps: [], faqs: [], isActive: true, isFeatured: true, displayOrder: 1 },
+    { _id: '2', title: 'Cook / Cooking Services', slug: 'cooking-services', category: 'c1', shortDescription: 'Hygienic daily home-style meals.', detailedDescription: '', image: { url: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80' }, benefits: [], features: [], processSteps: [], faqs: [], isActive: true, isFeatured: false, displayOrder: 2 },
+    { _id: '3', title: 'Babysitting & Child Care', slug: 'babysitting', category: 'c2', shortDescription: 'Caring nannies for infants and children.', detailedDescription: '', image: { url: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80' }, benefits: [], features: [], processSteps: [], faqs: [], isActive: true, isFeatured: false, displayOrder: 3 },
+    { _id: '4', title: 'Elderly Care', slug: 'elderly-care', category: 'c2', shortDescription: 'Compassionate senior citizen support.', detailedDescription: '', image: { url: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=800&q=80' }, benefits: [], features: [], processSteps: [], faqs: [], isActive: true, isFeatured: false, displayOrder: 4 },
+  ]);
+  const [loadingMenu, setLoadingMenu] = useState(false);
   const [menuError, setMenuError] = useState(false);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
