@@ -11,6 +11,111 @@ import { ApiResponse, Service } from '@/types';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
 
+const FALLBACK_SERVICES: Service[] = [
+  {
+    _id: '1',
+    title: 'House Maid & Housekeeping',
+    slug: 'house-maid',
+    shortDescription: 'Trained, verified house maids for daily sweeping, mopping, dusting, utensil washing, and home organization.',
+    detailedDescription: 'Our House Maid & Housekeeping service provides reliable, background-verified domestic helpers for part-time, full-time, or live-in arrangements.',
+    image: { url: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80' },
+    priceRange: 'Part-Time / Full-Time',
+    duration: 'Flexible Plans',
+    benefits: ['Police-verified & background-checked staff', 'Flexible part-time, full-time & live-in plans', 'Prompt replacement guarantee'],
+    features: ['Daily sweeping, mopping & dusting', 'Utensil washing & kitchen cleanup', 'Bathroom & washroom sanitization'],
+    processSteps: [
+      { title: 'Share Requirement', description: 'Tell us your preferred hours and household tasks.' },
+      { title: 'Verified Match', description: 'We shortlist background-checked candidates.' },
+      { title: 'Trial & Placement', description: 'Start with confidence and ongoing support.' },
+    ],
+    faqs: [{ question: 'Are housemaids verified?', answer: 'Yes, all staff undergo ID verification and background checks.' }],
+    isActive: true,
+    isFeatured: true,
+    displayOrder: 1,
+  },
+  {
+    _id: '2',
+    title: 'Cook / Cooking Services',
+    slug: 'cooking-services',
+    shortDescription: 'Skilled home cooks for hygienic, delicious daily meals (breakfast, lunch, dinner) and special occasions.',
+    detailedDescription: 'Enjoy fresh, nutritious home-cooked meals every day without the stress of kitchen prep.',
+    image: { url: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1000&q=80' },
+    priceRange: 'Monthly / Visit Plans',
+    duration: '1 - 3 Meals / Day',
+    benefits: ['Experienced in Indian & regional cuisines', 'Strict kitchen hygiene', 'Customized spice & diet preferences'],
+    features: ['Daily breakfast, lunch & dinner', 'Tiffin packing for office & school', 'Post-cooking stove & counter cleanup'],
+    processSteps: [
+      { title: 'Menu & Timing', description: 'Specify meal count and cuisine preferences.' },
+      { title: 'Cook Selection', description: 'Get matched with an experienced home cook.' },
+      { title: 'Fresh Daily Meals', description: 'Enjoy hygienic, home-style food every day.' },
+    ],
+    faqs: [{ question: 'Do cooks clean the kitchen after cooking?', answer: 'Yes, they leave the cooking area clean.' }],
+    isActive: true,
+    isFeatured: true,
+    displayOrder: 2,
+  },
+  {
+    _id: '3',
+    title: 'Babysitting & Child Care',
+    slug: 'babysitting',
+    shortDescription: 'Caring, trustworthy babysitters and nannies for infants, toddlers, and school-going children.',
+    detailedDescription: 'Your child’s safety and comfort come first with our trained, patient nannies and babysitters.',
+    image: { url: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1000&q=80' },
+    priceRange: 'Part-Time / Full-Time',
+    duration: '8 - 24 Hours',
+    benefits: ['Verified, patient & child-friendly caregivers', 'Experienced with newborns & toddlers', 'Flexible shift support'],
+    features: ['Feeding & bottle sterilization', 'Bathing, dressing & nap supervision', 'Safe indoor play & homework help'],
+    processSteps: [
+      { title: 'Child Care Needs', description: 'Share your child’s age and routine.' },
+      { title: 'Nanny Matching', description: 'Select from verified caregivers.' },
+      { title: 'Dedicated Care', description: 'Peace of mind while you work.' },
+    ],
+    faqs: [{ question: 'Are babysitters trained for infant care?', answer: 'Yes, we match families with experienced infant nannies.' }],
+    isActive: true,
+    isFeatured: true,
+    displayOrder: 3,
+  },
+  {
+    _id: '4',
+    title: 'Elderly Care',
+    slug: 'elderly-care',
+    shortDescription: 'Compassionate companions and attendants to support senior citizens with dignity and daily comfort.',
+    detailedDescription: 'Ensure your elderly loved ones receive attentive, respectful care at home.',
+    image: { url: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1000&q=80' },
+    priceRange: '12-Hr / 24-Hr Plans',
+    duration: 'Day / Night / Live-in',
+    benefits: ['Empathetic male & female attendants', 'Respectful daily living assistance', 'Reliable attendance'],
+    features: ['Mobility & wheelchair assistance', 'Bathing, grooming & dressing support', 'Timely medication & meal reminders'],
+    processSteps: [
+      { title: 'Care Assessment', description: 'Discuss mobility and daily routine.' },
+      { title: 'Caregiver Assignment', description: 'Matched with a compassionate attendant.' },
+      { title: 'Ongoing Support', description: 'Dedicated care in the comfort of home.' },
+    ],
+    faqs: [{ question: 'Are both male and female attendants available?', answer: 'Yes, based on your family’s preference.' }],
+    isActive: true,
+    isFeatured: true,
+    displayOrder: 4,
+  },
+];
+
+function getFallbackDetails(slug: string) {
+  const found =
+    FALLBACK_SERVICES.find((s) => s.slug === slug) ||
+    {
+      ...FALLBACK_SERVICES[0],
+      slug,
+      title: slug
+        .split('-')
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(' '),
+    };
+  return {
+    service: found,
+    relatedServices: FALLBACK_SERVICES.filter((s) => s.slug !== found.slug).slice(0, 3),
+    allServices: FALLBACK_SERVICES,
+  };
+}
+
 async function getServiceDetails(slug: string) {
   try {
     const [detailRes, allServicesRes] = await Promise.all([
@@ -18,7 +123,7 @@ async function getServiceDetails(slug: string) {
       fetch(`${API_URL}/services?activeOnly=true`, { cache: 'no-store' }),
     ]);
 
-    if (!detailRes.ok) return null;
+    if (!detailRes.ok) return getFallbackDetails(slug);
 
     const detailJson: ApiResponse<{ service: Service; relatedServices: Service[] }> = await detailRes.json();
     const allJson: ApiResponse<Service[]> = allServicesRes.ok ? await allServicesRes.json() : { success: false, message: '', data: [] };
@@ -26,10 +131,10 @@ async function getServiceDetails(slug: string) {
     return {
       service: detailJson.data.service,
       relatedServices: detailJson.data.relatedServices || [],
-      allServices: allJson.data || [],
+      allServices: allJson.data?.length ? allJson.data : FALLBACK_SERVICES,
     };
   } catch {
-    return null;
+    return getFallbackDetails(slug);
   }
 }
 
