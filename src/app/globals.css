@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+:root {
+  --brand-navy: #082B50;
+  --brand-navy-dark: #051D38;
+  --brand-gold: #D99A20;
+  --brand-gold-hover: #C28717;
+  --brand-cream: #F7F0E6;
+  --brand-white: #FFFFFF;
+  --brand-text: #263448;
+  --brand-muted: #5A687A;
+  --brand-border: #E9E1D5;
+  --font-heading: var(--font-playfair), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--brand-white);
+  color: var(--brand-text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+  color: var(--brand-navy);
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background-color: var(--brand-gold);
+  color: var(--brand-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-gold);
+  outline-offset: 2px;
+}
+
+.container-sunway {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-sunway {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--brand-gold);
+  color: var(--brand-white);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(217, 154, 32, 0.25);
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-gold-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(217, 154, 32, 0.35);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--brand-navy);
+  color: var(--brand-white);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--brand-navy-dark);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1.5px solid var(--brand-navy);
+  color: var(--brand-navy);
+  background-color: transparent;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline:hover {
+  background-color: var(--brand-navy);
+  color: var(--brand-white);
+}
+
+.card-sunway {
+  background-color: var(--brand-white);
+  border: 1px solid var(--brand-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 12px rgba(8, 43, 80, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-sunway:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(8, 43, 80, 0.09);
+  border-color: rgba(217, 154, 32, 0.45);
+}
+
+.input-sunway {
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  border: 1px solid var(--brand-border);
+  border-radius: 0.5rem;
+  background-color: var(--brand-white);
+  color: var(--brand-text);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-sunway:focus {
+  outline: none;
+  border-color: var(--brand-navy);
+  box-shadow: 0 0 0 3px rgba(8, 43, 80, 0.1);
+}
+
+/* Hero Water Drop & Wave Animations (transform + opacity only) */
+@keyframes sunwayDropFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.85);
+  }
+  15% {
+    opacity: 0.9;
+    transform: translateY(0px) scale(1);
+  }
+  75% {
+    opacity: 0.85;
+    transform: translateY(150px) scale(0.95);
+  }
+  90%, 100% {
+    opacity: 0;
+    transform: translateY(175px) scale(0.6);
+  }
+}
+
+@keyframes sunwayRipple {
+  0%, 70% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  80% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+@keyframes sunwayWaveFloat {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(-12px) translateY(4px);
+  }
+}
+
+@keyframes sunwaySparkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-sunway-drop {
+  animation: sunwayDropFall 4.8s ease-in-out infinite;
+}
+
+.animate-sunway-ripple {
+  animation: sunwayRipple 4.8s ease-out infinite;
+}
+
+.animate-sunway-wave {
+  animation: sunwayWaveFloat 9s ease-in-out infinite;
+}
+
+.animate-sunway-sparkle {
+  animation: sunwaySparkle 3.6s ease-in-out infinite;
+}
+
+/* Realistic 3D Book Page Turn */
+@keyframes sunwayPageTurnNext {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: -4px 0 15px rgba(8, 43, 80, 0.15);
+  }
+  50% {
+    transform: rotateY(-90deg);
+    box-shadow: -20px 0 35px rgba(8, 43, 80, 0.35);
+  }
+  100% {
+    transform: rotateY(-180deg);
+    box-shadow: 4px 0 15px rgba(8, 43, 80, 0.1);
+  }
+}
+
+@keyframes sunwayPageTurnPrev {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: 4px 0 15px rgba(8, 43, 80, 0.15);
+  }
+  50% {
+    transform: rotateY(90deg);
+    box-shadow: 20px 0 35px rgba(8, 43, 80, 0.35);
+  }
+  100% {
+    transform: rotateY(180deg);
+    box-shadow: -4px 0 15px rgba(8, 43, 80, 0.1);
+  }
+}
+
+.animate-page-turn-next {
+  transform-origin: left center;
+  animation: sunwayPageTurnNext 0.65s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.animate-page-turn-prev {
+  transform-origin: right center;
+  animation: sunwayPageTurnPrev 0.65s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+@keyframes sunwaySlideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-left {
+  animation: sunwaySlideInLeft 0.38s ease-out forwards;
+}
+
+@keyframes sunwayMarquee {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-sunway-marquee {
+  display: flex;
+  width: max-content;
+  animation: sunwayMarquee 28s linear infinite;
+}
+
+.animate-sunway-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sunway-drop,
+  .animate-sunway-ripple,
+  .animate-sunway-wave,
+  .animate-sunway-sparkle {
+    animation: none !important;
+  }
+}
